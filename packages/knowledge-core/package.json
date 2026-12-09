@@ -1,0 +1,32 @@
+{
+  "name": "@ska/knowledge-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-agnostic knowledge domain services",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run src/ingestion",
+    "test:integration": "RUN_DB_TESTS=1 vitest run src/db/knowledgeRecords.test.ts"
+  },
+  "dependencies": {
+    "@ska/config": "*",
+    "@ska/shared-types": "*",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@ska/llm-adapters": "*",
+    "@types/pg": "^8.11.10",
+    "vitest": "^3.2.4"
+  }
+}

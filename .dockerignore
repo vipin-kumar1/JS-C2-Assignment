@@ -1,0 +1,12 @@
+node_modules
+**/dist
+.git
+.gitignore
+**/.env
+**/.env.*.local
+coverage
+evaluation/reports
+*.log
+.DS_Store
+.cursor
+agent-transcripts

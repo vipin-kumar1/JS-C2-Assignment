@@ -1,0 +1,50 @@
+{
+  "name": "secure-knowledge-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure Knowledge Assistant — modular monorepo (skeleton)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:packages": "npm run build -w @ska/shared-types && npm run build -w @ska/config && npm run build -w @ska/llm-adapters && npm run build -w @ska/knowledge-core && npm run build -w @ska/agent",
+    "dev:web": "npm run dev -w @ska/web",
+    "dev:api": "npm run dev -w @ska/api",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run build:packages && tsx database/scripts/migrate.ts",
+    "db:demo": "npm run build:packages && tsx database/scripts/db-demo.ts",
+    "kb:ingest": "npm run build:packages && tsx database/scripts/ingest-knowledge.ts --all",
+    "kb:ingest:file": "npm run build:packages && tsx database/scripts/ingest-knowledge.ts --file",
+    "kb:embed": "npm run build:packages && tsx database/scripts/embed-sections.ts",
+    "auth:seed-keys": "npm run build:packages && tsx database/scripts/seed-api-keys.ts",
+    "auth:demo": "tsx database/scripts/auth-demo.ts",
+    "retrieval:demo": "npm run build:packages && tsx database/scripts/retrieval-demo.ts",
+    "rerank:demo": "npm run build:packages && tsx database/scripts/rerank-demo.ts",
+    "rag:demo": "npm run build:packages && tsx database/scripts/rag-demo.ts",
+    "workflow:test": "npm run build:packages && npm run test -w @ska/agent",
+    "citations:demo": "npm run build:packages && tsx database/scripts/citations-demo.ts",
+    "test:db": "npm run build:packages && RUN_DB_TESTS=1 npm run test:integration -w @ska/knowledge-core",
+    "dev:mcp": "npm run build:packages && npm run build -w @ska/mcp-server && npm run start -w @ska/mcp-server",
+    "mcp:smoke": "npm run build:packages && npm run build -w @ska/mcp-server && tsx database/scripts/mcp-smoke.ts",
+    "eval:report": "npm run build:packages && npm run build -w @ska/api && npm run build -w @ska/mcp-server && tsx database/scripts/run-evaluation.ts",
+    "eval:chunking": "npm run build:packages && npm run build -w @ska/mcp-server && tsx database/scripts/run-chunking-experiment.ts",
+    "eval:security": "npm run build:packages && npm run build -w @ska/api && RUN_DB_TESTS=1 npm run test -w @ska/api -- src/security/phase15.security.test.ts",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:ps": "docker compose ps",
+    "test:api": "npm run test -w @ska/api"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "license": "UNLICENSED"
+}
