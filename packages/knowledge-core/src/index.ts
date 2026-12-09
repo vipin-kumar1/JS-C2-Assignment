@@ -39,7 +39,9 @@ export {
 } from "./auth/questionAccessPolicy.js";
 export {
   defaultDevProxyApiKey,
+  DEV_VIEWER_TEAM_HEADER,
   isDevBrowserApiKeyDynamicEnabled,
+  resolveDevBrowserApiKeyForOwnerTeam,
   resolveDevBrowserApiKeyForQuestion,
 } from "./auth/devBrowserApiKey.js";
 export { answerKeyRetrievalBoost } from "./retrieval/answerKeyRetrievalBoost.js";

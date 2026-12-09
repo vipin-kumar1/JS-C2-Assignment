@@ -123,12 +123,21 @@ export async function submitAsk(question: string): Promise<AskResponse> {
  * Loads full section text for a citation the user selected.
  * Authorization is enforced by the API; the UI only displays the response.
  */
+/** Citation `ownerTeam` — dev proxy/API map this to the correct demo API key. */
+const DEV_VIEWER_TEAM_HEADER = "X-Ska-Dev-Viewer-Team";
+
 export async function fetchDocumentSection(
   sectionId: string,
+  ownerTeam?: string,
 ): Promise<DocumentSectionResponse> {
+  const headers: Record<string, string> = {};
+  if (usesDevApiProxy() && ownerTeam) {
+    headers[DEV_VIEWER_TEAM_HEADER] = ownerTeam;
+  }
+
   const response = await apiFetch(
     `/sections/${encodeURIComponent(sectionId)}`,
-    { method: "GET" },
+    { method: "GET", headers },
   );
 
   if (!response.ok) {
